@@ -9,5 +9,5 @@ export class Author{
     name: string;
 
     @OneToMany(() => Book, (book) => book.author)
-    books: Books[];
+    books: Book[];
 }
