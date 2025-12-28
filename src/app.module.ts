@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { BooksModule } from './books/books.module';
 import { AuthorModule } from './author/author.module';
 import { MemberModule } from './member/member.module';
+import { BorrowLogModule } from './borrow-log/borrow-log.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { MemberModule } from './member/member.module';
     BooksModule,
     AuthorModule,
     MemberModule,
+    BorrowLogModule,
   ],
   controllers: [AppController],
   providers: [AppService],
