@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { AuthorService } from './author.service';
 import { CreateAuthorDto } from './dto/create-author.dto';
-import { UpdateBookDto } from 'src/books/dto/update-book.dto';
+import { UpdateAuthorDto } from './dto/update-author.dto';
 
 @Controller('author')
 export class AuthorController {
@@ -23,8 +23,8 @@ export class AuthorController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateBookDto: UpdateBookDto) {
-    return this.authorService.update(+id, updateBookDto);
+  update(@Param('id') id: string, @Body() updateAuthorDto: UpdateAuthorDto) {
+    return this.authorService.update(+id, updateAuthorDto);
   }
 
   @Delete(':id')
