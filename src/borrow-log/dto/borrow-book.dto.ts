@@ -1,4 +1,4 @@
-export class CreateBorrowLogDto {
+export class BorrowBookDto {
     bookId: number;
     memberId: number;
 }
