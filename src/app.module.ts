@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BooksModule } from './books/books.module';
+import { AuthorModule } from './author/author.module';
+import { MemberModule } from './member/member.module';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { BooksModule } from './books/books.module';
       }),
     }),
     BooksModule,
+    AuthorModule,
+    MemberModule,
   ],
   controllers: [AppController],
   providers: [AppService],
