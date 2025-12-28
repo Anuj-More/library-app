@@ -16,8 +16,12 @@ export class AuthorService {
         private readonly authorRepo: Repository<Author>,
     ) {}
 
-    create(createAuthorDto: CreateAuthorDto) {
-        return 'This action adds a new author';
+    async create(createAuthorDto: CreateAuthorDto) {
+        const author = this.authorRepo.create({
+            ...createAuthorDto,
+        });
+
+        return await this.authorRepo.save(author);
     }
 
     findAll() {
