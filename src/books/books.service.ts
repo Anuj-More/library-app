@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -16,8 +16,23 @@ export class BooksService {
     private readonly authorRepo: Repository<Author>,
   ) {}
 
-  create(createBookDto: CreateBookDto) {
-    return 'This action adds a new book';
+  async create(createBookDto: CreateBookDto) {
+    const author = await this.authorRepo.findOneBy({
+      id: createBookDto.authorId,
+    });
+
+    if (!author) {
+      throw new NotFoundException(
+        `Author with Id ${createBookDto.authorId}, Not Found`,
+      );
+    }
+
+    const newBook = this.bookRepo.create({
+      ...createBookDto,
+      author: author,
+    });
+
+    return await this.bookRepo.save(newBook);
   }
 
   findAll() {
