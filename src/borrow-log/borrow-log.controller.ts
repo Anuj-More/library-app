@@ -3,7 +3,7 @@ import { BorrowLogService } from './borrow-log.service';
 import { CreateBorrowLogDto } from './dto/create-borrow-log.dto';
 import { UpdateBorrowLogDto } from './dto/update-borrow-log.dto';
 
-@Controller('borrow-log')
+@Controller('borrow')
 export class BorrowLogController {
   constructor(private readonly borrowLogService: BorrowLogService) {}
 
