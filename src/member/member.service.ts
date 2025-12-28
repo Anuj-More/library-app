@@ -21,7 +21,7 @@ export class MemberService {
     ) {}
 
     async create(createMemberDto: CreateMemberDto) {
-        const existing = await this.memberRepo.findBy({
+        const existing = await this.memberRepo.findOneBy({
             email: createMemberDto.email,
         });
 
