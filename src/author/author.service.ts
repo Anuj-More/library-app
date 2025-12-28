@@ -8,31 +8,35 @@ import { Author } from './entities/author.entity';
 
 @Injectable()
 export class AuthorService {
-  constructor(
-    @InjectRepository(Book)
-    private readonly bookRepo: Repository<Book>,
+    constructor(
+        @InjectRepository(Book)
+        private readonly bookRepo: Repository<Book>,
 
-    @InjectRepository(Author)
-    private readonly authorRepo: Repository<Author>
-  ) {}
-  
-  create(createAuthorDto: CreateAuthorDto) {
-    return 'This action adds a new author';
-  }
+        @InjectRepository(Author)
+        private readonly authorRepo: Repository<Author>,
+    ) {}
 
-  findAll() {
-    return `This action returns all authors`;
-  }
+    async create(createAuthorDto: CreateAuthorDto) {
+        const author = this.authorRepo.create({
+            ...createAuthorDto,
+        });
 
-  findOne(id: number) {
-    return `This action returns a #${id} author`;
-  }
+        return await this.authorRepo.save(author);
+    }
 
-  update(id: number, updateAuthorDto: UpdateAuthorDto) {
-    return `This action updates a #${id} author`;
-  }
+    findAll() {
+        return `This action returns all authors`;
+    }
 
-  remove(id: number) {
-    return `This action removes a #${id} author`;
-  }
+    findOne(id: number) {
+        return `This action returns a #${id} author`;
+    }
+
+    update(id: number, updateAuthorDto: UpdateAuthorDto) {
+        return `This action updates a #${id} author`;
+    }
+
+    remove(id: number) {
+        return `This action removes a #${id} author`;
+    }
 }
