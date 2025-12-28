@@ -5,12 +5,18 @@ import { Repository } from 'typeorm';
 import { Book } from 'src/books/entities/book.entity';
 import { Member } from './entities/member.entity';
 import { Author } from 'src/author/entities/author.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class MemberService {
     constructor(
+        @InjectRepository(Book)
         private readonly bookRepo: Repository<Book>,
+
+        @InjectRepository(Author)
         private readonly authorRepo: Repository<Author>,
+
+        @InjectRepository(Member)
         private readonly memberRepo: Repository<Member>,
     ) {}
 
