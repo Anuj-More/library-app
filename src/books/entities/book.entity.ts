@@ -1,6 +1,7 @@
 import { Author } from 'src/author/entities/author.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Status } from '../type/book-status.enum';
+import { BorrowLog } from 'src/borrow-log/entities/borrow-log.entity';
 
 @Entity()
 export class Book {
@@ -22,4 +23,7 @@ export class Book {
 
     @ManyToOne(() => Author, (author) => author.books)
     author: Author;
+
+    @OneToMany(() => BorrowLog, (borrowLog) => borrowLog.book)
+    borrowLog: BorrowLog;
 }

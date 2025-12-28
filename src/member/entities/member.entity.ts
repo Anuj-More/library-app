@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { BorrowLog } from 'src/borrow-log/entities/borrow-log.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Member {
@@ -10,4 +11,7 @@ export class Member {
 
     @Column({ unique: true })
     email: string;
+
+    @OneToMany(() => BorrowLog, (borrowLog) => borrowLog.member)
+    borrowLog: BorrowLog;
 }
