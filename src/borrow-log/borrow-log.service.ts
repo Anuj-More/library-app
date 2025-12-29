@@ -68,8 +68,8 @@ export class BorrowLogService {
         return `This action returns a #${id} borrowLog`;
     }
 
-    update(id: number, returnBookDto: ReturnBookDto) {
-        return `This action updates a #${id} borrowLog`;
+    update(returnBookDto: ReturnBookDto) {
+        return `This action returns a book`;
     }
 
     remove(id: number) {
