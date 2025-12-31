@@ -35,8 +35,8 @@ export class MemberService {
         return await this.memberRepo.save(member);
     }
 
-    findAll() {
-        return `This action returns all member`;
+    async findAll() {
+        return await this.memberRepo.find();
     }
 
     findOne(id: number) {
