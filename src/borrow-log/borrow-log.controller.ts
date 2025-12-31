@@ -30,9 +30,9 @@ export class BorrowLogController {
         return this.borrowLogService.findOne(+id);
     }
 
-    @Patch(':id')
-    update(@Param('id') id: string, @Body() returnBookDto: ReturnBookDto) {
-        return this.borrowLogService.update(+id, returnBookDto);
+    @Patch()
+    update(@Body() returnBookDto: ReturnBookDto) {
+        return this.borrowLogService.update(returnBookDto);
     }
 
     @Delete(':id')

@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { BorrowBookDto } from './dto/borrow-book.dto';
 import { ReturnBookDto } from './dto/return-book.dto';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, IsNull, Repository } from 'typeorm';
 import { Book } from 'src/books/entities/book.entity';
 import { Member } from 'src/member/entities/member.entity';
 import { BorrowLog } from './entities/borrow-log.entity';
@@ -51,7 +51,11 @@ export class BorrowLogService {
                 );
             }
 
-            await manager.update(Book, { id: book.id }, {status: Status.LOANED});
+            await manager.update(
+                Book,
+                { id: book.id },
+                { status: Status.LOANED },
+            );
             const borrowLog = manager.create(BorrowLog, {
                 book,
                 member,
@@ -60,16 +64,59 @@ export class BorrowLogService {
         });
     }
 
-    findAll() {
-        return `This action returns all borrowLog`;
+    async findAll() {
+        return await this.borrowLogRepo.find();
     }
 
     findOne(id: number) {
         return `This action returns a #${id} borrowLog`;
     }
 
-    update(id: number, returnBookDto: ReturnBookDto) {
-        return `This action updates a #${id} borrowLog`;
+    async update(returnBookDto: ReturnBookDto) {
+        return await this.dataSource.transaction(async (manager) => {
+            const book = await manager.findOneBy(Book, {
+                id: returnBookDto.bookId,
+            }); // get book from the book id
+            if (!book) {
+                throw new NotFoundException(
+                    `no such book with id: ${returnBookDto.bookId}`,
+                );
+            }
+
+            const member = await manager.findOneBy(Member, {
+                id: returnBookDto.memberId,
+            }); // get member from the member id
+            if (!member) {
+                throw new NotFoundException(
+                    `no such member with id: ${returnBookDto.memberId}`,
+                );
+            }
+
+            const borrowLog = await manager.findOne(BorrowLog, {
+                where: {
+                    book: { id: returnBookDto.bookId },
+                    member: { id: returnBookDto.memberId },
+                    returnedAt: IsNull(),
+                },
+                relations: ['book'],
+            }); // get borrow log for the book id and member id
+            if (!borrowLog) {
+                throw new NotFoundException(
+                    `No active borrowing record found for the specified book`,
+                );
+            }
+
+            borrowLog.returnedAt = new Date(); // save new return date for the book borrow
+            await manager.save(borrowLog);
+
+            book.status = Status.AVAILABLE; // update the books status
+            await manager.save(book);
+
+            return {
+                message: 'book returned successfully',
+                logId: borrowLog.id,
+            };
+        });
     }
 
     remove(id: number) {
