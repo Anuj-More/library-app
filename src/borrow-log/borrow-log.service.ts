@@ -38,7 +38,7 @@ export class BorrowLogService {
                 );
             } else if (book.status != Status.AVAILABLE) {
                 throw new ConflictException(
-                    'the book you requested is not available to borrow',
+                    'the book you requested is already borrowed',
                 );
             }
 
@@ -65,7 +65,22 @@ export class BorrowLogService {
     }
 
     async findAll() {
-        return await this.borrowLogRepo.find();
+        return await this.borrowLogRepo.find({
+            select: {
+                borrowedAt: true,
+                returnedAt: true,
+                book: {
+                    id: true,
+                },
+                member: {
+                    id: true,
+                },
+            },
+            relations: {
+                book: true,
+                member: true,
+            },
+        });
     }
 
     findOne(id: number) {
