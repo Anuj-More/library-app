@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { CreateMemberDto } from './dto/create-member.dto';
 import { UpdateMemberDto } from './dto/update-member.dto';
 import { Repository } from 'typeorm';
@@ -20,12 +20,23 @@ export class MemberService {
         private readonly memberRepo: Repository<Member>,
     ) {}
 
-    create(createMemberDto: CreateMemberDto) {
-        return 'This action adds a new member';
+    async create(createMemberDto: CreateMemberDto) {
+        const existing = await this.memberRepo.findOneBy({
+            email: createMemberDto.email,
+        });
+
+        if (existing) {
+            throw new ConflictException('Email is already taken');
+        }
+
+        const member = this.memberRepo.create({
+            ...createMemberDto,
+        });
+        return await this.memberRepo.save(member);
     }
 
-    findAll() {
-        return `This action returns all member`;
+    async findAll() {
+        return await this.memberRepo.find();
     }
 
     findOne(id: number) {
