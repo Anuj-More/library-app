@@ -24,8 +24,8 @@ export class AuthorService {
         return await this.authorRepo.save(author);
     }
 
-    findAll() {
-        return `This action returns all authors`;
+    async findAll() {
+        return await this.authorRepo.find();
     }
 
     findOne(id: number) {
@@ -36,7 +36,10 @@ export class AuthorService {
         return `This action updates a #${id} author`;
     }
 
-    remove(id: number) {
-        return `This action removes a #${id} author`;
+    async remove(id: number) {
+        const author = await this.authorRepo.delete({
+            id: id
+        })
+        return author;
     }
 }
